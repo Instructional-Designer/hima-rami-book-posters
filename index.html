@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Book Posters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* VOICE: warm, proud, classroom-gallery — celebrates student work, lets posters speak.
+   IDEA: a bound booklet you page through, one poster per spread with a printed caption card.
+   PICTURE: each student poster, framed like a mounted print; the cover fans a stack of them.
+   COLOUR and TYPE: deep teal #134f5c fields, paper white, a small gold accent; Fraunces titles, Source Sans body.
+   LAYOUT: top bar, horizontal page track (scroll-snap), poster left / caption right, stacked under 820px. */
+:root{color-scheme:light dark;
+--teal:#134f5c;--teal2:#1c6a7a;--gold:#e8b04a;
+--bg:light-dark(#eef4f4,#0a2329);--paper:light-dark(#ffffff,#103640);--ink:light-dark(#10282e,#e8f1f2);
+--soft:light-dark(#4b6469,#a9c3c7);--line:light-dark(#d3e2e3,#1f4e58);--chip:light-dark(#e2eff0,#174652)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.08;text-wrap:balance;margin:0}
+
+.top{flex:none;display:flex;align-items:center;gap:12px;padding:10px max(3vw,14px);background:var(--teal);color:#fff}
+.top .name{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbtn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff55;background:transparent;color:#fff;display:inline-flex;align-items:center;gap:8px}
+.tbtn:hover{background:#ffffff1a}
+.count{font-size:15px;opacity:.85;white-space:nowrap}
+
+.track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;display:flex;padding:clamp(16px,3vw,40px) max(4vw,16px)}
+.in{margin:auto;width:100%;max-width:1240px;opacity:.25;transform:translateY(14px) scale(.985);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.pg.on .in{opacity:1;transform:none}
+
+/* cover */
+.cover{background:var(--teal);color:#fff}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.cv p{font-size:19px;max-width:30em;color:#d6ebee;margin:18px 0 28px}
+.cv h1{font-size:clamp(40px,6vw,68px)}
+.cv .k{color:var(--gold);font-weight:600;margin-bottom:14px;font-size:17px}
+.go{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--gold);color:#1c1608;font-weight:600;font-size:17px}
+.go:hover{filter:brightness(1.06)}
+.fan{position:relative;aspect-ratio:5/4}
+.fan img{position:absolute;width:46%;aspect-ratio:3/4;object-fit:cover;border:7px solid #fff;border-radius:6px;box-shadow:0 18px 40px #0005;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.fan img:nth-child(1){left:2%;top:14%;transform:rotate(-12deg)}
+.fan img:nth-child(2){left:18%;top:4%;transform:rotate(-5deg)}
+.fan img:nth-child(3){left:34%;top:9%;transform:rotate(3deg);z-index:2}
+.fan img:nth-child(4){left:50%;top:2%;transform:rotate(9deg)}
+.fan img:nth-child(5){left:54%;top:22%;transform:rotate(15deg);z-index:3}
+.pg.on .fan img:nth-child(odd){translate:0 -6px}
+
+/* contents */
+.toc h2{font-size:clamp(32px,4vw,44px);margin-bottom:6px}
+.toc>.in>p{color:var(--soft);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.grid button{width:100%;height:100%;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 8px 12px;display:flex;flex-direction:column;gap:8px;transition:transform .25s ease,box-shadow .25s ease}
+.grid button:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0b2a3122}
+.grid img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:7px;background:var(--chip)}
+.grid b{font-size:15px;line-height:1.25}
+.grid small{font-size:13px;color:var(--soft)}
+
+/* poster page */
+.sheet{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.frame{margin:0;background:var(--paper);padding:clamp(8px,1.2vw,14px);border-radius:10px;box-shadow:0 1px 0 var(--line),0 22px 50px #0b2a3126;display:flex;justify-content:center}
+.frame button{border:0;padding:0;background:none;display:block;cursor:zoom-in;border-radius:4px}
+.frame img{display:block;max-width:100%;max-height:calc(100svh - 210px);width:auto;height:auto;border-radius:4px}
+.cap{border-left:4px solid var(--teal2);padding-left:clamp(16px,2vw,26px)}
+.cap .n{font-size:15px;color:var(--soft);margin-bottom:10px}
+.cap h2{font-size:clamp(30px,3.4vw,44px);color:light-dark(var(--teal),#9fd6df)}
+.cap .by{font-size:18px;margin:10px 0 14px}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:4px 14px;font-size:15px;font-weight:600}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:light-dark(var(--teal),#9fd6df)}
+details div{font-size:16px;max-height:34vh;overflow:auto;padding-right:6px}
+details p{margin:0 0 10px}
+.zoom{margin-top:14px;font-size:15px;color:var(--soft)}
+
+/* end */
+.end{text-align:center}
+.end h2{font-size:clamp(34px,5vw,56px);margin-bottom:12px}
+.end p{color:var(--soft);margin:0 0 26px}
+
+/* footer nav */
+.bot{flex:none;display:flex;align-items:center;gap:14px;padding:10px max(3vw,14px);border-top:1px solid var(--line);background:var(--paper)}
+.nav{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;flex:none;transition:background .2s}
+.nav:hover:not(:disabled){background:var(--teal);color:#fff;border-color:var(--teal)}
+.nav:disabled{opacity:.35;cursor:default}
+.bar{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:9px;transition:width .5s ease}
+
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:#06191ddd}
+dialog img{display:block;max-width:96vw;max-height:88vh;border-radius:6px;background:#fff}
+dialog button{margin:10px auto 0;display:block;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--gold);color:#1c1608;font-weight:600}
+
+@media(max-width:820px){
+ .sheet,.cv{grid-template-columns:minmax(0,1fr)}
+ .frame img{max-height:62svh}
+ .cap{border-left:0;padding-left:0;border-top:4px solid var(--teal2);padding-top:14px}
+ details div{max-height:none}
+ .fan{max-width:440px;width:100%;margin:0 auto}
+ .count{display:none}
+}
+@media(max-width:480px){.tbtn span{display:none}.tbtn{padding:0 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}.in,.fan img,.bar i,.grid button{transition:none}.in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="name">Our Book Posters</div>
+ <span class="count" id="count" aria-live="polite"></span>
+ <button class="tbtn" id="tocBtn" aria-label="Contents"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Contents</span></button>
+</header>
+
+<main class="track" id="track" tabindex="-1" aria-label="Booklet pages"></main>
+
+<footer class="bot">
+ <button class="nav" id="prev" aria-label="Previous page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+ <button class="nav" id="next" aria-label="Next page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</footer>
+
+<dialog id="dlg" aria-label="Poster, full size"><img id="dlgImg" alt=""><button id="dlgClose">Close</button></dialog>
+
+<script>
+{
+const P=[
+{id:"tom-sawyer-1",t:"The Adventures of Tom Sawyer",a:"Mark Twain",g:"Adventure fiction",alt:"Typed book report on The Adventures of Tom Sawyer by Mark Twain.",x:["Hi evryone. My name is xxxxx. Today I want toke aboute intrsting book.","The title of my book is The Adventures of Tom Sawyer and the author of my book is Mark Twain.","The genre of the book is adventure fiction.","The story is about The Story of Tom Sawyer's Growth.","The main characters are Tom Sawyer.","The story takes place A small town by the Mississippi River.","I chose this book because The plot is suspenseful and engaging.","This is my favorite sentence in my book: “I want to go on an adventure.”","I like this book Tom is kind and brave; I like him very much.","I would recommend this The story is engaging and the language is simple, making it well-suited for the ELA 2–3 reading level."]},
+{id:"tom-sawyer-2",t:"The Adventures of Tom Sawyer",a:"Mark Twain",g:"Realistic fiction",alt:"Illustrated poster: a barefoot boy in a straw hat paints a white fence while another boy watches, with a river and steamboat behind. Report text is on the right.",x:["Genre: realistic fiction","Main Character: Tom Sawyer is a boy. He’s smart, brave, and kind.","Summary: The Adventures is about a boy named Tom. He lives in a small town near a big river. Tom does not like school. He likes to play and have adventures. One day, Tom made his friends paint a fence for him! Later, Tom and his friends saw something bad in a dark place at night. They were scared, but Tom was brave and told the truth. He also got lost in a big cave, but he found his way out. In the end, Tom found lots of money and became a good boy.","Best part of the story and favorite quote: My favorite part is Chapter 1. It is when Tom makes his friends paint the fence because it is very funny. My favorite quote is “Work is what a person has to do. Play is what a person wants to do.”","Recommendation: I recommend this book because it is interesting, funny, and easy to read. It makes me happy and reminds me of my childhood."]},
+{id:"ali-camera",t:"Ali and His Camera",a:"Raymond Pizante",g:"Fiction",alt:"Poster with the book cover (a young man with a camera in a busy market) beside the report in a two-column table with yellow-highlighted headings.",x:["Author: Raymond Pizante","Genre: Fiction","Main Character: Ali is a young man. He loves photography. He is hardworking and wants to reach his goal.","Summary: Ali wants a camera, but he doesn't have enough money. He works at a market and helps people carry their bags. One day, a woman gives him her son's old camera. Later, Ali works at a camera store for free to learn photography.","Best Part of the Story: My favorite part is when the women gives Ali a camera. He is very happy and thankful.","Recommendation: I recommend this book because it teaches us that we can reach our goals if we work hard."]},
+{id:"california",t:"California, Here I Come",a:"",g:"",alt:"Slide with the title on the left and the book cover on the right: a young woman in a baseball jacket with a backpack.",x:["Main character: Rebeca","Summary: Rebecca moved from Bostan to California. She wanted to study music in California, but it was very expensive she needed money. And was looking for a job. She got a job, but she faced a lot of challenges.","Favorite part: My favorite part was when she had a interview with Emma Washington.","Recommendation: I recommend the book because she faced a lot of challenges, but finally she got a job.","Thankyou for listening to my presentation."]},
+{id:"the-climb",t:"The Climb",a:"John Escott",g:"Fiction",alt:"Slide with the book cover (a climber on a steep cliff above the sea) and the report as bullet points.",x:["The Climb: The story takes place on an island near Greece. Costas is a young man who loves climbing. One day, he climbs a dangerous cliff called Eagle's Rock. He gets stuck and cannot move. His sister Eleni asks David Ashken for help. Ashken climbs the cliff and saves Costas. At the end, Costas learns to be more careful, and Ashken decides to climb again.","Book Project: The book I chose is The Climb, written by John Escott. It is a fiction story about climbing and adventure. I chose this book because it looks interesting and exciting."]},
+{id:"monte-cristo",t:"The Count of Monte Cristo",a:"Alexandre Dumas",g:"Classic adventure",alt:"Typed book report on The Count of Monte Cristo.",x:["The title of my book is The Count of Monte Cristo, and the author of my book is Alexandre Dunas.","The genre of the book is classic adventure.","The story is about Edmond Dantes, a happy young seaman who is wrongly thrown into prison on the day of his wedding because of lies. It follows his escape, the search for hidden treasure on the island of Monte Cristo, and his brilliant plan of revenge against his enemies.","The main characters are Edmond Dantes and Mercedes.","The story takes place in nineteenth-century France and on the island of Monte Cristo.","I chose this book because It is a famous classic adventure story full of mystery and a desire for justice.","This is my favorite sentence in my book: All human wisdom is contained in these two words, \"Wait and Hope\".","I like this book because It has an unpredictable, thrilling plot and a deeply satisfying ending.","I would recommend this book to anyone who loves exciting classic stories with unexpected twists and a journey of survival."]},
+{id:"flying-home",t:"Flying Home",a:"Stephen Rabley",g:"Fantasy",alt:"Text slide reviewing Flying Home, with section headings in blue.",x:["Genre: Fantasy","Main Character: Felix is a beautiful bird from the jungle. He is brave and loves his family.","Summary: Flying Home is about a bird named Felix who lives in New York. He misses his home in the jungle and his family. One day, he escapes and flies a long way to go back home. Along the way, he makes friends and learns to be free.","Best part of the story and favorite quote: My favorite part is when Felix finally arrives home. It shows that you should never give up. My favorite quote is “Yes”, answers Felix. “I´m home!!!”","Recommendation: I would recommend this book because it is easy to read and I think it gives an important message: home is where family is, and with consistency and perseverance, everything is possible.","Book cover shows a picture of Felix and Aca."]},
+{id:"heidi",t:"Heidi",a:"Johanna Spyri",g:"Children’s fiction",alt:"Slide with a cartoon of Heidi, Clara, Peter, the grandfather and a goat in an alpine meadow, beside the report.",x:["Heidi by Johanna Spyri","Genre: Children’s Fiction","Main Characters: Heidi, her grandfather, Clara, and Peter.","Summary: Heidi goes to live with her grandfather in the mountains. She adapts quickly to her new life. Later, she goes to Frankfurt and spends time with Clara, but she misses her grandfather, Peter, and her old life. Finally, Heidi returns home to live with her grandfather again, and she is happy to be back.","Best part of the story and favorite quote: My favorite part is when Heidi returns home because she is happy to be with her grandfather again.","Recommendation: I recommend this book because it teaches us about family and friendship."]},
+{id:"alien",t:"How to Be an Alien",a:"George Mikes",g:"Humor essay",alt:"Illustrated slide: two Englishmen in hats shake hands in front of Big Ben and a Union Jack, with report boxes on the right.",x:["Genre: Humor essay","Main Character: British people","Summary: The author is a foreigner who lives in England. The author writes about British life and culture with humor. He finds many funny things in England.","Best part of the story and favorite quote: They drink tea all day. They even drink tea at 5 a.m. The author says, “If someone brings me tea when I am sleeping, I will smile and take the tea, but then I will flush it down the toilet.”","Recommendation: This book is funny. And it is a little rude, but we can learn about British life and culture. I recommend it!"]},
+{id:"magic-finger",t:"The Magic Finger",a:"Roald Dahl",g:"",alt:"Hand-drawn style poster with the book cover, a sketch of the author, and a girl pointing her finger at a rabbit and a bird. A pink heart says Be kind to animals!",x:["About the Author: Roald Dahl is a British writer. He wrote many interesting books for children.","The Story: A girl (8 years old) has a magic finger. She turns the Gregg family into birds. They learn how animals feel. After that, they take care of small animals and become friends with them.","My Opinion: I like this book because it is funny and interesting. It teaches us to be kind to animals and respect all living things.","Be kind to animals!"]},
+{id:"muhammad-ali",t:"Muhammad Ali",a:"Bernard Smith",g:"Real",alt:"Dark teal slide with a black-and-white book cover of Muhammad Ali in profile, and the report in gold headings.",x:["Genre: Real","Main character: Muhammad Ali is a famous world champion boxer.","Summary: Muhammad Ali is a brave boxer. He is from America, He lived in Louisville, Kentucky. Boxing was his love, and it changed everything in his life. He won an Olympic medal and became world champion many times. Ali was brave and confident and fought for what he believed in, even when it cost him everything. He is more than a famous boxer; he fought for peace and justice in the world.","Best part of the story and favorite quote: My favorite part is when he didn't give up. This part is powerful because some people were against him and there were many discouraging opinions, but he is strong because he refused to quit. “I’m the champion. I’m beautiful. I’m number one in the world”.","Recommendation: I recommend this book because It's an inspiring success story and it’s written in simple and easy words.","Book cover shows a picture of Mouhammad Ali."]},
+{id:"romeo-juliet",t:"Romeo and Juliet",a:"William Shakespeare",g:"Tragedy / Romantic drama",alt:"Photo of the Penguin Readers book cover next to a handwritten report on lined paper in red, orange and purple ink.",x:["Author: William Shakespeare","Genre: Tragedy/Romantic Drama","This classic play tells the tragic love story of two young individuals, Romeo and Juliet, who live in the city of Verona, Italy. They marry in secret, despite the bitter and bloody feud between their families. However, due to a tragic series of misunderstandings, exile, and a failed escape plan, both mistakenly believe the other has died and ultimately commit suicide.","The Moral of the Story","The High Cost of Hatred: The ultimate lesson is that blind hatred, prejudice, and stubborn family feuds are useless and only lead to destruction.","The Power of Love: Their pure love shows that human connection can transcend social barriers and ancient grudges, even though it meets a tragic end."]},
+{id:"tinkers-farm",t:"Tinkers Farm",a:"Stephen Rabley",g:"",alt:"Photo of a yellow paper poster with the book cover (a farmer and a woman in a golden field) above a short summary and quote.",x:["It is 1800 Jenny and Sam Tinker arrive in the United States of America. They have to work very hard on a farm, but Jenny's friendship with the Indian girl, Blue Sky, leads the Tinkers to a better life.","“Oh Dad, isn’t it wonderful? Now we can really start a new life!”"]},
+{id:"tom-cruise",t:"Tom Cruise",a:"Bod Smith",g:"Nonfiction",alt:"Typed speech about the book Tom Cruise.",x:["Good morning.","My name is xxxxx. I would like to tell you about the book I read.","The title of my book is Tom Cruise.","The author is Bod Smith.","This book is non fiction book.","The book is about Hollywood actor Tom Cruise. It is about his work and life.","I choose this book because I was interested in this actor life and his work. I did not know anything about him.","He is always playing very well his charters in the movies. It makes movies interesting. His talent makes him famous.","He got three Golden Globe Awards.","This is my favorite sentence in this book: 'Only one man can make good movies and bad movies into success. His name is Tom Cruise.'","I like this book because his story is interesting and not simple.","Thank you so much for listening to my speech.","Do you have any questions?"]},
+{id:"trojan-horse",t:"The Trojan Horse",a:"",g:"Adventure / Historical fiction",alt:"Illustrated poster: a boy holding a yellow stone looks up at a giant wooden horse outside the walls of Troy, with colored report boxes on the right.",x:["Genre: Adventure / Historical fiction","Main Character: Mark. A 13-year-old boy.","Summary: Mark travels to Turkey with his family. He finds a yellow stone and travels back in time. He meets the Greeks and sees the Trojan Horse. He helps them finish the horse and goes inside it. The Greeks attack Troy at night. Mark is in danger, but he comes back to the present. The yellow stone is still in his hand.","Best Part & Favorite Quote: My favorite part is the ending. Mark sees an old woman who looks like Ana. She says: “Goodbye, boy. Come and see me again one day.” This makes me think: Was it a dream, or did Mark really travel back in time?","Recommendation: This book is interesting and exciting. It is easy to understand. I learned about the Trojan Horse and the history of Troy. I recommend this book!"]},
+{id:"united-states",t:"The United States",a:"Vicky Shipton",g:"Nonfiction",alt:"Photo of a tall handmade poster with a map of the United States and colored strips of handwritten text.",x:["by Vicky Shipton","Genre: Nonfiction","Main Character: The American People and Their Lives.","Summary: A book that helps you better understand what the United States is like, as well as the lives of the people who live there, their daily routines, and their interests.","Favorite Part: The stories of immigrants living in the United States really resonated with me.","Recommendation: I recommend this book because we live in the United States and hope to build a better life here."]},
+{id:"michael-jordan",t:"Who Is Michael Jordan?",a:"Kirsten Anderson",g:"Nonfiction biography",alt:"Poster with the book cover, a red title, the report text, a basketball, the Jumpman logo and a photo of Michael Jordan holding a ball.",x:["Michael Jordan was born in New York in 1963.","He is one of the greatest basketball players in American history.","He played for the Chicago Bulls and the Washington Wizards.","His nickname was “Air Jordan” because he could jump so high.","He won six NBA championships and two Olympic gold medals with U.S. men’s basketball team.","Michael was not always a great player. He faced many challenges and injuries, but he never gave up. He worked hard and practiced again and again to become one of the best basketball players in the world.","I recommened this book. WHY?","This book taught me that success takes hard work and practice. I believe that if we keep practicing and never give up, we can become champions in our lives. Just like Michael Jordan."]},
+{id:"michelle-obama",t:"Who Is Michelle Obama?",a:"Megan Stine",g:"",alt:"Hand-drawn style poster with the book cover, colorful cloud-shaped text boxes, an American flag and the White House.",x:["About the Book: This book tells the true story of Michelle Obama. It is about her childhood, how she became the First Lady of the United States, and her life after the White House.","Main Ideas: Michelle Obama was a smart and hard-working girl. She attended Princeton University and Harvard Law School. She supported her husband, Barack Obama, in his political career.","My Favorite Part: My favorite part is the speeches Michelle Obama gave. There was not a white America and a black America. There was just the United States of America. The speech was so exciting that it made people cry!","My Favorite Sentence: “Working hard and putting family first.”"]},
+{id:"mother-teresa",t:"Who Was Mother Teresa?",a:"Jim Gigliotti",g:"Nonfiction",alt:"Poster with the book cover tilted on a blue panel, colored question labels with answers, a quote, and a teal city skyline along the bottom.",x:["Genre: Nonfiction","Main Character: Mother Teresa is a Catholic nun.","What did she do? She helped sick people, homeless people, and children in need in India. She also opened homes where people who had no family could be cared for and loved.","What was your favorite part of the book? Mother Teresa helped a dying woman. The hospital refused to help her, but Mother Teresa did not give up.","Why I like this book? Mother Teresa's life is inspiring. She always helped people in need.","“Not all of us can do great things. But we can do small things with great love.”"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const N=P.length, track=document.getElementById('track');
+const fanIds=["magic-finger","trojan-horse","michelle-obama","alien","michael-jordan"];
+
+let html=`<section class="pg cover" id="cover" aria-label="Cover"><div class="in cv">
+ <div><div class="k">A class booklet · ${N} posters</div><h1>Our Book Posters</h1>
+ <p>Every student read a book and made a poster about it: the story, the best part, a favorite quote, and why you should read it too. Turn the pages to explore them all.</p>
+ <button class="go" data-go="2">Open the booklet</button></div>
+ <div class="fan" aria-hidden="true">${fanIds.map(i=>`<img src="img/${i}-t.jpg" alt="">`).join('')}</div>
+</div></section>
+<section class="pg toc" id="contents" aria-label="Contents"><div class="in"><h2>Contents</h2><p>Choose a poster to jump to it.</p>
+<ol class="grid">${P.map((p,i)=>`<li><button data-go="${i+2}"><img src="img/${p.id}-t.jpg" alt="" loading="lazy"><b>${esc(p.t)}</b><small>Page ${i+1}${p.a?' · '+esc(p.a):''}</small></button></li>`).join('')}</ol></div></section>`;
+html+=P.map((p,i)=>`<section class="pg" id="${p.id}" aria-label="Poster ${i+1} of ${N}: ${esc(p.t)}"><div class="in sheet">
+ <figure class="frame"><button data-zoom="${p.id}" aria-label="View ${esc(p.t)} poster full size"><img src="img/${p.id}.jpg" alt="${esc(p.alt)}" loading="${i<2?'eager':'lazy'}"></button></figure>
+ <div class="cap"><div class="n">Poster ${i+1} of ${N}</div><h2>${esc(p.t)}</h2>
+ ${p.a?`<div class="by">by ${esc(p.a)}</div>`:'<div class="by"></div>'}${p.g?`<span class="chip">${esc(p.g)}</span>`:''}
+ <details><summary>Read the poster text</summary><div>${p.x.map(s=>`<p>${esc(s)}</p>`).join('')}</div></details>
+ <div class="zoom">Tap the poster to see it full size.</div></div>
+</div></section>`).join('');
+html+=`<section class="pg end" id="the-end" aria-label="End"><div class="in"><h2>Thank you for reading</h2><p>Which book will you read next?</p><button class="go" data-go="1">Back to contents</button></div></section>`;
+track.innerHTML=html;
+
+const pages=[...track.children], T=pages.length;
+const prev=document.getElementById('prev'), next=document.getElementById('next'), fill=document.getElementById('fill'), count=document.getElementById('count');
+let cur=-1;
+function go(i){i=Math.max(0,Math.min(T-1,i));track.scrollTo({left:i*track.clientWidth});}
+function mark(i){
+ if(i===cur)return;cur=i;
+ pages.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i;});
+ prev.disabled=i===0;next.disabled=i===T-1;
+ fill.style.width=(i/(T-1)*100)+'%';
+ count.textContent=i>1&&i<T-1?`Poster ${i-1} of ${N}`:i===0?'Cover':i===1?'Contents':'The end';
+ const h='#'+pages[i].id;if(location.hash!==h)history.replaceState(null,'',h);
+}
+let raf;track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>mark(Math.round(track.scrollLeft/track.clientWidth)));});
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+document.getElementById('tocBtn').onclick=()=>go(1);
+const dlg=document.getElementById('dlg'),dImg=document.getElementById('dlgImg');
+track.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return;}
+ const z=e.target.closest('[data-zoom]');if(z){const p=P.find(q=>q.id===z.dataset.zoom);dImg.src=`img/${p.id}.jpg`;dImg.alt=p.alt;try{dlg.showModal()}catch(_){}}
+});
+document.getElementById('dlgClose').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+document.addEventListener('keydown',e=>{
+ if(dlg.open||e.target.closest('summary,input,textarea'))return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1);}
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}
+ if(e.key==='Home'){go(0)} if(e.key==='End'){go(T-1)}
+});
+new ResizeObserver(()=>{track.style.scrollBehavior='auto';track.scrollLeft=Math.max(cur,0)*track.clientWidth;track.style.scrollBehavior='';}).observe(track);
+function fromHash(){const k=pages.findIndex(p=>'#'+p.id===location.hash);if(k>=0){track.style.scrollBehavior='auto';track.scrollLeft=k*track.clientWidth;track.style.scrollBehavior='';mark(k);}else mark(0);}
+window.addEventListener('hashchange',()=>{const k=pages.findIndex(p=>'#'+p.id===location.hash);if(k>=0&&k!==cur)go(k);});
+fromHash();
+}
+</script>
+</body>
+</html>
